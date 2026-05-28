@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Customer Receipt</title>
+        <style>
+                .receipt-box {
+                    max-width: 500px;
+                    margin: auto;
+                    padding: 30px;
+                    border: 1px solid #eee;
+                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+                    font-size: 16px;
+                    line-height: 24px;
+                    font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+                    }
+                .title { text-align: center; margin-bottom: 20px; }
+                .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; }
+                .total { font-weight: bold; font-size: 18px; color: #28a745; border-bottom: 2px solid #28a745; }
+                .btn-back { display: block; text-align: center; margin-top: 20px; color: #007bff; text-decoration: none; }
+        </style>
+    </head>
+    <body>
+        <div class="receipt-box">
+            <div class="title">
+                <h2>Hotel Receipt</h2>
+                <p>Customer: <strong>{{ booking.customer.customer_name }}</strong>'s receipt</p>
+            </div>
+            <div class='row'><span>Booking ID:</span> <strong>{{ booking.booking_id }}</strong></div>
+            <div class='row'><span>Room Number:</span> <strong>{{ booking.room.room_number }}</strong></div>
+            <div class='row'><span>Room Type:</span> <strong>{{ booking.room.room_type }}</strong></div>
+            <div class='row'><span>Price/Night:</span> <strong>${{ booking.room.price_per_night }}</strong></div>
+            <div class='row'><span>Check-In:</span> <strong>{{ booking.check_in_date }}</strong></div>
+            <div class='row'><span>Check-Out:</span> <strong>{{ booking.check_out_date }}</strong></div>
+            <div class='row'><span>Staying Duration:</span> <strong>{{ staying_days }} days</strong></div>
+            <div class='row total'><span>Total Amount:</span> <strong>${{ total_money }}</strong></div>
+            <h3 style="text-align: center; color: #777; margin-top: 20px;">Thank you!</h3>
+            <a href="{% url 'individual_booking_list' %}?customer_name={{ name }}" class="btn-back">Back to Search</a>
+        </div>
+    </body>
+</html>

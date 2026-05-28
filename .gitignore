@@ -1,0 +1,14 @@
+# Chặn thư mục chứa file cache chạy ngầm của Python
+__pycache__/
+*.pyc
+
+# Chặn file Database cục bộ (Giữ dữ liệu "dung", "Dung" ở lại máy máy bạn)
+db.sqlite3
+
+# Chặn thư mục môi trường ảo (nếu bạn có tạo env hoặc venv để cài django)
+venv/
+env/
+.venv/
+
+# Chặn các file cấu hình cá nhân của VS Code
+.vscode/

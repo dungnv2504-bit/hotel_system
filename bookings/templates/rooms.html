@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rooms</title>
+        <style>
+            /* Make the table stretch across the entire screen width */
+            table {
+                width: 100%;
+                border-collapse: collapse; /* Merges thin double borders into a clean single line */
+                margin-top: 20px;
+                font-family: Arial, sans-serif;
+            }
+
+            /* Add clean padding and structural lines to headers and cells */
+            th, td {
+                border: 1px solid #dddddd;
+                padding: 12px;
+                text-align: left; /* Aligns data text neatly to the left */
+            }
+
+            /* Make headers stand out with a subtle background color */
+            th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+
+            /* Optional: Gives every second row a light tint to make reading easier */
+            tr:nth-child(even) {
+                background-color: #fafafa;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Room List</h1>
+        {% if rooms %}
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Room Number</th>
+                        <th>Type</th>
+                        <th>Price/Night</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for room in rooms %}
+                    <tr>
+                        <td>{{ room.room_number }}</td>
+                        <td>{{ room.room_type }}</td>
+                        <td>${{ room.price_per_night }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>    
+        {% else %}       
+            <p>No room available at the moment.</p>    
+        {% endif %} 
+        <hr style="margin-top: 40px;">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <a href="{% url 'main' %}" style="padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                Back to Home Page
+            </a>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Update Booking #{{ booking.booking_id }}</title>
+        <style>
+            .form-section {border: 5px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 1000px; text-align: center;}
+            .error-msg {color: red; font-weight: bold; margin-bottom: 15px;}
+            button {background: #28a745; color: white; padding: 8px 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; margin-left: 10px;}
+            button:hover {background: #1c8d36;}
+            .back-to-list {display: inline-block; padding: 5px 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;}
+        </style>
+    </head>
+    <body>
+        <h2>Update Booking Information (ID: {{ booking.booking_id }})</h2>
+        {% if error %}
+            <div class="error-msg">{{ error }}</div>
+        {% endif %}
+        <div><p><strong>Current Info:</strong>Customer: {{ booking.customer.customer_name }}</p></div>
+        <hr>
+        <div class="form-section">
+            <h3>Update Customer's Name</h3>
+            <form action="" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action_type" value="update_name">
+                <label>New Name:</label>
+                <input type="text" name="new_name" value="">
+                <button type="submit">Update Name</button>
+            </form>
+        </div>
+        <div class="form-section">
+            <h3>Update Customer's Room</h3>
+            <form action="" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action_type" value="update_room">
+                <label>Select New Room:</label>
+                <select name="new_room_number">
+                    {% for room in available_rooms %}
+                        <option value="{{ room.room_number }}" {% if room.room_number == booking.room.room_number %}selected{% endif %}>
+                            Room {{ room.room_number }} - {{ room.room_type }} (${{ room.price_per_night }}/night)
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Change Room</button>
+            </form>
+        </div>
+        <div class="form-section">
+            <h3>Update Booking Dates</h3>
+            <form action="" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action_type" value="update_dates">
+                <label for="">Check-In Date:</label>
+                <input type="date" name="check_in_date" value="{{ booking.check_in_date|date:'Y-m-d' }}" required>
+                <label for="">Check-Out Date:</label>
+                <input type="date" name="check_out_date" value="{{ booking.check_out_date|date:'Y-m-d' }}" required>
+                <button type="submit">Update Dates</button>
+            </form>
+        </div>
+        <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+            <a href="{% url 'individual_booking_list' %}?customer_name={{ booking.customer.customer_name }}" class="back-to-list">Back To List</a>
+        </div>
+    </body>
+</html>

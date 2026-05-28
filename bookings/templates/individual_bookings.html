@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Customer Bookings</title>
+        <style>
+            /* Make the table stretch across the entire screen width */
+            table {
+                width: 100%;
+                border-collapse: collapse; /* Merges thin double borders into a clean single line */
+                margin-top: 20px;
+                font-family: Arial, sans-serif;
+            }
+
+            /* Add clean padding and structural lines to headers and cells */
+            th, td {
+                border: 1px solid #dddddd;
+                padding: 12px;
+                text-align: left; /* Aligns data text neatly to the left */
+            }
+
+            /* Make headers stand out with a subtle background color */
+            th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+
+            /* Optional: Gives every second row a light tint to make reading easier */
+            tr:nth-child(even) {
+                background-color: #fafafa;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Search Customer Bookings</h1>
+        <form method="Get" action="">
+            <input type="text" name="customer_name" value="{{ name }}" 
+            placeholder="Enter customer name: " required style="padding: 8px; width: 250px;">
+            <button type="submit" style="padding: 8px 15px;">Search</button>
+        </form>
+        {% if searched %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="padding: 12px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 4px; margin-bottom: 20px; font-weight: bold;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            <hr>
+            <h3>Customer: {{ name }}</h3>
+            {% if bookings %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer Name</th>
+                        <th>Room Number</th>
+                        <th>Room Type</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>View Receipt</th>
+                        <th>Update Customer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.booking_id }}</td>
+                        <td>{{ booking.customer.customer_name}}</td>
+                        <td>{{ booking.room.room_number }}</td>
+                        <td>{{ booking.room.room_type }}</td>
+                        <td>{{ booking.check_in_date|date:"Y-m-d" }}</td>
+                        <td>{{ booking.check_out_date|date:"Y-m-d" }}</td>
+                        <td>
+                            <a href="{% url 'receipt' booking.booking_id %}" style="padding: 5px 10px; 
+                            background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">View Receipt</a>
+                        </td>
+                        <td>
+                            <a href="{% url 'update_booking' booking.booking_id %}" style="padding: 5px 10px; 
+                            background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">Update Customer</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <p>Customer is not found.</p>
+            {% endif %}
+        {% endif %}
+        <hr style="margin-top: 40px;">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <a href="{% url 'main' %}" style="padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                Back to Home Page
+            </a>
+        </div>
+    </body>
+</html>

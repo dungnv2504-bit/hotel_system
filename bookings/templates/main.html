@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Home Page</title>
+        <style>
+            body { font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; text-align: center;}
+            .menu-container {background: #f9f9f9; padding: 30px; border: 1px solid; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            h1 {color: #333; margin-bottom: 30px;}
+            .menu-link {display: block; padding: 12px; margin: 10px 0; background: #007bff; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold; transition: background 0.2s;} 
+            .disabled {background: #6c757d; cursor: not-allowed;}
+            .disabled:hover {background: #6c757d;}
+        </style>
+    </head>
+    <body>
+        <div class="menu-container">
+            <h1>Hotel Management System</h1>
+            <p style="color: #666; margin-bottom: 25px;">Please select an option below:</p>
+            <a href="{% url 'room_list' %}" class="menu-link">Show room list</a>
+            <a href="{% url 'create_booking' %}" class="menu-link">Create booking</a>
+            <a href="{% url 'booking_list' %}" class="menu-link">Show all booking list</a>
+            <a href="{% url 'individual_booking_list' %}" class="menu-link">Show individual booking: Print Receipt or Update booking</a>
+            <a href="{% url 'revenue' %}" class="menu-link">Calculate month revenue</a>
+            <p style="margin-top: 30px; font-size: 13px; color: #999;">Logged in system successfully!</p>
+        </div>
+    </body>
+</html>

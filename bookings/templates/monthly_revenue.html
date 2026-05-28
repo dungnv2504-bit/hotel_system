@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Revenue</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: Arial, sans-serif; }
+        th, td { border: 1px solid #dddddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .form-box { background: #f9f9f9; padding: 15px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px; }
+        .revenue-result { font-size: 20px; color: #28a745; font-weight: bold; margin-top: 20px; padding: 10px; background: #e8f5e9; display: inline-block; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>All Bookings</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Room number</th>
+                <th>Price/Night</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.room.room_number }}</td>
+                <td>${{ booking.room.price_per_night }}</td>
+                <td>{{ booking.check_in_date|date:'Y-m-d' }}</td>
+                <td>{{ booking.check_out_date|date:'Y-m-d' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr style="margin: 30x 0;">
+    <h2>Calculate Month Revenue</h2>
+    <div class="form-box">
+        <form method="GET" action="">
+            <label for="month">Choose Month: </label>
+            <select name="month" id="month" required style="padding: 5px; margin-right: 15px;">
+                <option value="">--Select Month--</option>
+                {% for m in month_list %}
+                    <option value="{{ m }}" {% if month == m %}selected{% endif %}>Month {{ m }}</option>
+                {% endfor %}
+            </select>
+            <label for="year">Choose Year: </label>
+            <select name="year" id="year" required style="padding: 5px; margin-right: 15px;">
+                <option value="">--Select Year--</option>
+                {% for y in year_list %}
+                    <option value="{{ y }}" {% if year == y %}selected{% endif %}>Year {{ y }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" style="padding: 6px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Calculate</button>
+        </form>
+    </div>
+    {% if searched %}
+        <div class="revenue-result">
+            Total revenue in month {{ month }}/{{ year }} is ${{ total_revenue}}
+        </div>
+    {% endif %}
+    <hr style="margin-top: 40px;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <a href="{% url 'main' %}" style="padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
+            Back to Home Page
+        </a>
+    </div>
+</body>
+</html>

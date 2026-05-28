@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Select Available Room - Step 2</title>
+        <style>
+            body {font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background-color: #f4f7f6;}
+            .info-box {background: #e3f2fd; padding: 15px; border-radius: 6px; margin-bottom: 25px; border-left: 5px solid #2196f3; line-height: 1.6;}
+            .room-item {background: white; border: 1px solid #e0e0e0; padding: 20px; margin-bottom: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+            .room-info strong {font-size: 18px; color: #333;}
+            .room-type {color: #666; margin-top: 5px; font-size: 14px;}
+            .room-price {color: #28a745; font-weight: bold; margin-top: 5px;}
+            .btn-confirm {background: #28a745; color: white; padding: 10px 18px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;}
+            .btn-confirm:hover {background: #218838;}
+            .no-room {color: #d9534f; font-weight: bold; background: #fdf7f7; padding: 15px; border-radius: 6px; text-align: center; border: 1px solid #f5ecec;}
+            .btn-back {color: #007bff; text-decoration: none; display: inline-block; margin-top: 15px;}
+        </style>
+    </head>
+    <body>
+        <h2>Choose An Available Room</h2>
+        <div class="info-box">
+            <strong>Booking Summary:</strong><br>
+            {% if customer_name %}
+                Customer Name: <span>{{ customer_name|title }} (New)</span>
+            {% else %}
+                Customer ID: <span>{{ customer_id }}</span>
+            {% endif %}<br>
+            Duration: <strong>{{ check_in_date }}</strong> to <strong>{{ check_out_date }}</strong>
+        </div>
+        <h3>Available Rooms:</h3>
+        {% if available_rooms %}
+            {% for room in available_rooms %}
+            <div class="room-item">
+                <div class="room-info">
+                    <strong>Room {{ room.room_number }}</strong>
+                    <div class="room-type">Type: {{ room.room_type }}</div>
+                    <div class="room-price">${{room.price_per_night}}/night</div>
+                </div>
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="customer_id" value="{{ customer_id }}">
+                    <input type="hidden" name="new_customer_name" value="{{ customer_name }}">
+                    <input type="hidden" name="room_number" value="{{ room.room_number }}">
+                    <input type="hidden" name="check_in_date" value="{{ check_in_date }}">
+                    <input type="hidden" name="check_out_date" value="{{ check_out_date }}">
+
+                    <button type="submit" class="btn-confirm">Book This Room</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-room">
+                <p>Sorry. There is no available room from <strong>{{ check_in_date }}</strong> to <strong>{{ check_out_date }}</strong></p>
+                <a href="" onclick="window.history.back(); return false;">Go Back and Change Dates</a>
+            </div>
+        {% endif %}
+        <p><a href="{% url 'create_booking' %}" class="btn-back">Cancel and Restart</a></p>
+    </body>
+</html>
